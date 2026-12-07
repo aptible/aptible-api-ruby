@@ -45,7 +45,7 @@ module Aptible
 
       def create_waf_config!(params = {})
         params = { token: token }.merge(params)
-        link = HyperResource::Link.new(self, 'href' => "#{href}/waf_config")
+        link = HyperResource::Link.new(self, 'href' => "#{href}/waf_configs")
         link.create(self.class.normalize_params(params))
       end
     end
