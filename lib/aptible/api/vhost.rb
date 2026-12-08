@@ -7,6 +7,8 @@ module Aptible
       has_many :operations
       has_many :settings
 
+      has_one :waf_config
+
       field :id
       field :virtual_domain
       field :type
@@ -39,6 +41,12 @@ module Aptible
 
       def provisioned?
         status == 'provisioned'
+      end
+
+      def create_waf_config!(params = {})
+        params = { token: token }.merge(params)
+        link = HyperResource::Link.new(self, 'href' => "#{href}/waf_configs")
+        link.create(self.class.normalize_params(params))
       end
     end
   end
