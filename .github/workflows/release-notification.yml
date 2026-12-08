@@ -1,0 +1,13 @@
+name: Release Notification
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  notify:
+    uses: aptible/workflows/.github/workflows/release-notification.yml@f7303ea2cb717dc9cbffb7b2ac07ba0dd170e849
+    secrets:
+      SLACKBOT_TOKEN: ${{ secrets.SLACKBOT_TOKEN }}
