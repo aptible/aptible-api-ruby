@@ -23,13 +23,13 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'aptible-auth'
   spec.add_dependency 'aptible-resource'
   spec.add_dependency 'gem_config'
-  spec.add_dependency 'multipart-post', '<2.2.0'
+  spec.add_dependency 'multipart-post'
 
   spec.add_development_dependency 'activesupport'
   spec.add_development_dependency 'aptible-tasks', '>= 0.2.0'
   spec.add_development_dependency 'foreman'
   spec.add_development_dependency 'pry'
-  spec.add_development_dependency 'rake', '~> 12.3.3'
-  spec.add_development_dependency 'rspec', '~> 3.9.0'
-  spec.add_development_dependency 'rspec-its', '~> 1.3.0'
+  spec.add_development_dependency 'rake', '>= 12.3.3'
+  spec.add_development_dependency 'rspec', '~> 3.13'
+  spec.add_development_dependency 'rspec-its', '~> 1.3'
 end

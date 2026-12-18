@@ -8,6 +8,6 @@ permissions: {}
 
 jobs:
   notify:
-    uses: aptible/workflows/.github/workflows/release-notification.yml@f7303ea2cb717dc9cbffb7b2ac07ba0dd170e849
+    uses: aptible/workflows/.github/workflows/release-notification.yml@ec41738b4be100ef359d0377f3e882e6df8c41f0 # zizmor: ignore
     secrets:
       SLACKBOT_TOKEN: ${{ secrets.SLACKBOT_TOKEN }}

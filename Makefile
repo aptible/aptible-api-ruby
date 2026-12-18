@@ -10,7 +10,7 @@ bash: build
 CMD ?= bash
 ## Run command in a docker container, supports CMD=
 run:
-	docker compose run --rm runner $(CMD)
+	docker compose run --rm runner bash -lc '$(CMD)'
 
 ## Run tests in a docker container, supports ARGS=
 test: build
@@ -18,7 +18,7 @@ test: build
 
 ## Run tests in a docker container without building, supports ARGS=
 test-direct:
-	$(MAKE) run CMD="bundle exec rspec $(ARGS)"
+	$(MAKE) run CMD="bundle install && bundle exec rspec $(ARGS)"
 
 ## Run rubocop in a docker container, supports ARGS=
 lint: build
@@ -26,7 +26,7 @@ lint: build
 
 ## Run rubocop in a docker container without building, supports ARGS=
 lint-direct:
-	$(MAKE) run CMD="bundle exec rake rubocop $(ARGS)"
+	$(MAKE) run CMD="bundle install && bundle exec rake rubocop $(ARGS)"
 
 ## Clean up docker compose resources
 clean:

@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        RUBY_VERSION: ${RUBY_VERSION:-3.4}
+        RUBY_VERSION: ${RUBY_VERSION:-4.0}
         BUNDLER_VERSION: ${BUNDLER_VERSION:-}
     volumes:
       - type: bind
